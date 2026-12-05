@@ -37,7 +37,7 @@ import Testing
         var items = try create(1, 2, 3)
         #expect(ids(try items.sort { $0.id > $1.id }) == [3, 1])
         expectLinks(items, 3, 2, 1)
-        #expect(positions(items) == (try stacked(3)))
+        #expect(try positions(items) == stacked(3))
     }
 
     @Test("lexical_list_sort_is_stable: Should keep the order of equal values")
@@ -55,7 +55,7 @@ import Testing
         expectLinks(items, 4, 2, 3, 1)
         try items.rebalance()
         expectLinks(items, 4, 2, 3, 1)
-        #expect(positions(items) == (try stacked(4)))
+        #expect(try positions(items) == stacked(4))
     }
 
     @Test("lexical_list_sort_without_room: Should not change the list nor the values when the system has no room")
@@ -82,7 +82,7 @@ import Testing
         // The first item keeps the start position so it must not be reported
         #expect(ids(try items.rebalance()) == [3, 2])
         expectLinks(items, 1, 3, 2)
-        #expect(positions(items) == (try stacked(3)))
+        #expect(try positions(items) == stacked(3))
     }
 
     @Test("lexical_list_repair: Should repair an exhausted gap changing only the items near it")
@@ -127,7 +127,7 @@ import Testing
         try items.move(3, after: 1, before: 2)
         #expect(ids(try items.repair(3)) == [3, 2])
         expectLinks(items, 1, 3, 2)
-        #expect(positions(items) == (try stacked(3)))
+        #expect(try positions(items) == stacked(3))
     }
 
     @Test("lexical_list_repair_reach: Should grow the window until the items fit")

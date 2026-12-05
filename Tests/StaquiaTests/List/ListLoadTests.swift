@@ -92,7 +92,7 @@ import Testing
         var items = newList()
         #expect(ids(try items.setUntrusted([Row(1), Row(2), Row(3)])) == [1, 2, 3])
         expectLinks(items, 1, 2, 3)
-        #expect(items.first?.position.description == (try positionAt(0)))
+        #expect(try items.first?.position.description == positionAt(0))
     }
 
     @Test("lexical_list_set_untrusted_many_equal: Should repair many equal positions keeping them short")
@@ -108,7 +108,7 @@ import Testing
         var items = newList()
         #expect(ids(try items.setUntrusted([Row(1, "zzzz"), Row(2, "zzzz")])) == [1, 2])
         expectLinks(items, 1, 2)
-        #expect(items.first?.position.description == (try positionAt(0)))
+        #expect(try items.first?.position.description == positionAt(0))
     }
 
     @Test("lexical_list_set_invalid_ids: Should reject duplicated ids, trusted or not")

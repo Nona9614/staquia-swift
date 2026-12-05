@@ -55,7 +55,7 @@ struct PresetsTests {
         #expect(sut.options.characters == nil)
         var alphabet = Staquia.Options.alphabet
         alphabet.noise = .off
-        #expect(sut == (try Staquia(alphabet)))
+        #expect(try sut == Staquia(alphabet))
         let position = try Staquia(alphabet).start()
         #expect(sut.owns(position))
         #expect(try sut.next(position).description == "mmmmn!")
