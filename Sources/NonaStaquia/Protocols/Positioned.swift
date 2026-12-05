@@ -6,7 +6,7 @@
 /// back from the list (``LexicalItem/value``).
 ///
 /// ```swift
-/// struct Task: Positioned {
+/// struct Todo: Positioned {
 ///     let id: Int
 ///     var title: String
 ///     var position = ""

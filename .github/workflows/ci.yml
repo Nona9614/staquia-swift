@@ -23,3 +23,12 @@ jobs:
       - run: swift --version
       - run: swift build --build-tests
       - run: swift test --skip-build
+
+  macos:
+    name: Tests (Xcode, macOS)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: swift --version
+      - run: swift build --build-tests
+      - run: swift test --skip-build

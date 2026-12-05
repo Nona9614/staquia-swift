@@ -96,13 +96,13 @@ import Testing
 
     @Test("lexical_list_update: Should change a value but never its position")
     func update() throws {
-        struct Task: Positioned {
+        struct Todo: Positioned {
             let id: Int
             var title: String
             var position = ""
         }
-        var items = LexicalList<Task>(system: specSystem())
-        try items.append(Task(id: 1, title: "Write"))
+        var items = LexicalList<Todo>(system: specSystem())
+        try items.append(Todo(id: 1, title: "Write"))
         let position = try #require(items[id: 1]).position
         #expect(items.update(1) { $0.title = "Review"; $0.position = "zzzz" })
         #expect(!items.update(2) { $0.title = "Missing" })

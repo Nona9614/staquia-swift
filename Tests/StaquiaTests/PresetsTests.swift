@@ -71,7 +71,7 @@ struct PresetsTests {
         #expect(Set([Staquia.ascii, try Staquia(high)]).count == 2)
         #expect(Staquia.ascii == Staquia.ascii)
         #expect(Staquia.ascii.hashValue == Staquia.ascii.hashValue)
-        #expect(Staquia.ascii != (try Staquia(high)))
+        #expect(try Staquia.ascii != Staquia(high))
         #expect(try Staquia(Staquia.ascii.options) == Staquia.ascii)
     }
 

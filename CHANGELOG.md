@@ -1,0 +1,18 @@
+# Staquia (Swift) Changelog
+
+Select a version below to view the changelog history:
+
+- [Staquia 0.1.0](#v010) **Unreleased**
+
+## V0.1.0
+
+The first version: the same positions as the JavaScript library 0.8.0, the Rust crate 0.4.0, the Python package 0.1.1, the C# library 0.2.0 and the Java library 0.1.0.
+
+- **Package:** the `NonaStaquia` library product of the `staquia-swift` package (Swift Package Manager), Swift 6.0 or later in the Swift 6 language mode, zero dependencies; Linux, macOS 10.15, iOS 13, tvOS 13, watchOS 6, Mac Catalyst 13 and visionOS 1.
+- **Systems:** `Staquia(zero:first:last:ln:lz:threshold:noise:)`, `Staquia(characters:ln:lz:threshold:noise:)`, `Staquia(_ options:)`, `Staquia()` (the default system) and the presets `Staquia.alphabet`, `.ascii`, `.urlSafe` and `.base36` (`ln = 5`, `lz = 20`, threshold `0.15`, low noise), changed through their `Staquia.Options`. An invalid configuration throws a `CreateError`. A system is a `Sendable`, `Hashable` value.
+- **Positions:** `start`, `next`, `previous`, `core`, `forge`, `fromDigits`, `spread` and `stackRoom`, with typed throws (`throws(PositionError)`). `Position` is a `Comparable`, `Hashable`, `Sendable` value that compares like its string by the codes of its characters.
+- **Errors:** the enums `PositionError` (`invalidCharacter`, `overflow`, `edgeReached`, `thresholdReached`, `collisionRisk`, `systemMismatch`, with `isWarning` and the `position` of the warnings), `LexicalError<ID>` (`position`, `notFound`, `duplicateID`, `missingNeighbors`, `selfNeighbor`, `notAdjacent`, `invalidPosition`, `notOrdered`) and `CreateError`, with the messages of the other libraries.
+- **Noise:** `Noise.off`, `.low` and `.high`, SplitMix64 seeded from the system's random source; `Staquia.noiseSeed(_:)` seeds the shared generator and `Staquia.withNoiseSeed(_:_:)` gives a closure its own (a task local), for parallel tests.
+- **LexicalList:** a value type and a `Sequence` for any `Positioned` value: `append`, `prepend`, `move(_:after:before:)`, `remove(id:)`, `removeAll`, `set`, `setUntrusted`, `sort(by:)` (stable), `rebalance`, `repair(_:reach:)`, `head`, `tail`, `update`, `select`, `deselect`, `[id:]` and `item(at:)`.
+- **Protocols:** `Staquia` conforms to `Forger`, `Spacer`, `OverflowVerifier` and `ConfigurableNoise`.
+- **Tests:** the JavaScript specs ported with the same names (swift-testing), the cross-language fixtures (33,229 positions, 12,712 list operations, 7,334 seeded noisy operations) replayed identically, and every README example compiled and run. CI on Swift 6.0 and 6.2 (Linux) and Xcode (macOS).

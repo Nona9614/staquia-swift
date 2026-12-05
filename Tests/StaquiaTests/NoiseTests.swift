@@ -42,9 +42,8 @@ import Testing
             #expect(try low.previous(start).description == "mmmmla")
         }
         // The first random digit is floor(x * 27) and can be the zero, only the last one can't
-        try Staquia.withNoiseSeed(0) {
-            #expect(try alphabet(.high).start().description == "mmmmmwl")
-        }
+        let high = try Staquia.withNoiseSeed(0) { try alphabet(.high).start() }
+        #expect(high.description == "mmmmmwl")
     }
 
     @Test("noise_seed_repeats: Should repeat the same positions with the same seed")
@@ -100,12 +99,14 @@ import Testing
             let system = alphabet(.high)
             var exact = system
             exact.deterministic()
-            #expect(try exact.start().description == "mmmmm!")
+            let deterministic = try exact.start()
+            #expect(deterministic.description == "mmmmm!")
             #expect(exact.isDeterministic)
             #expect(!system.isDeterministic)
             #expect(system == exact)
             exact.noisy()
-            #expect(try exact.start().description == "mmmmmwl")
+            let noisy = try exact.start()
+            #expect(noisy.description == "mmmmmwl")
             // Without noise, noisy changes nothing
             var off = alphabet(.off)
             off.noisy()

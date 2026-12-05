@@ -8,9 +8,9 @@
 /// changes nothing.
 ///
 /// ```swift
-/// var list = LexicalList<Task>(system: .alphabet)
-/// try list.append(Task(id: 1, title: "Write"))
-/// try list.append(Task(id: 2, title: "Review"))
+/// var list = LexicalList<Todo>(system: .alphabet)
+/// try list.append(Todo(id: 1, title: "Write"))
+/// try list.append(Todo(id: 2, title: "Review"))
 /// try list.move(2, before: 1)  // only task 2 gets a new position
 /// list.map(\.value.title)       // ["Review", "Write"]
 /// ```
