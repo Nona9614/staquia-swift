@@ -168,7 +168,7 @@ import Testing
 
         do throws(LexicalError<Int>) {
             try list.move(id, after: previous, before: next)
-        } catch .position {
+        } catch .position(_) {
             let repaired = try list.repair(previous)
             save(repaired) // usually 17 rows or fewer, in one transaction
             try list.move(id, after: previous, before: next)
