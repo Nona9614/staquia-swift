@@ -51,13 +51,16 @@ enum Forging {
                 n[i] = number[i - offset]
             }
         }
-        return result(system, length) {
-            Position(
-                signature: system.signature,
-                n: stride(from: ln - 1, through: 0, by: -1).map { UInt16(truncatingIfNeeded: n[$0]) },
-                z: stride(from: z.upper, through: 0, by: -1).map { UInt16(truncatingIfNeeded: z[$0]) }
-            )
-        }
+        return result(system, length) { position(system, n, z) }
+    }
+
+    /// The position with the `ln` digits of `n` and the digits of `z` (from `upper` down to `lower`).
+    static func position(_ system: NumberSystem, _ n: Digits, _ z: Digits) -> Position {
+        Position(
+            signature: system.signature,
+            n: n.codes(from: system.ln - 1, through: 0),
+            z: z.codes(from: z.upper, through: z.lower)
+        )
     }
 
     /// Creates a position from its digits (`N` followed by `Z`, the most significant first).

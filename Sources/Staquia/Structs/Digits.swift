@@ -73,4 +73,9 @@ struct Digits {
         number.upper = upper
         return number
     }
+
+    /// The digits from the index `from` down to `through`, the most significant first, as the codes of a position.
+    func codes(from upper: Int, through lower: Int) -> some Sequence<UInt16> {
+        stride(from: upper, through: lower, by: -1).lazy.map { UInt16(truncatingIfNeeded: self[$0]) }
+    }
 }

@@ -25,15 +25,7 @@ enum Jitter {
         let polluted = pollute(system, z)
         let random = polluted.length - z.length
         let ln = system.ln
-        let position = Forging.result(system, ln + polluted.length) {
-            Position(
-                signature: system.signature,
-                n: stride(from: ln - 1, through: 0, by: -1).map { UInt16(truncatingIfNeeded: n[$0]) },
-                z: stride(from: polluted.upper, through: polluted.lower, by: -1).map {
-                    UInt16(truncatingIfNeeded: polluted[$0])
-                }
-            )
-        }
+        let position = Forging.result(system, ln + polluted.length) { Forging.position(system, n, polluted) }
         if random == system.lr {
             return position
         }

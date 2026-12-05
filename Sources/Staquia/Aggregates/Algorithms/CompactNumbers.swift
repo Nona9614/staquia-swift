@@ -22,22 +22,16 @@ extension Algorithms {
             number1 = number2
             number2 = temp
         }
-        // The common digits, from the most significant
-        var codes: [Int] = []
-        var index = number1.upper
-        while index > -1 {
-            let (code1, code2) = (number1[index], number2[index])
-            guard code1 == code2 else { break }
+        // The common digits, from the most significant: counted first so they go straight into `repeated`
+        var count = 0
+        while number1.upper - count > -1 && number1[number1.upper - count] == number2[number1.upper - count] {
+            count += 1
+        }
+        repeated.upper = count - 1
+        for ix in stride(from: count - 1, through: 0, by: -1) {
+            repeated[ix] = number1[number1.upper]
             number1.pop()
             number2.pop()
-            codes.append(code1)
-            index -= 1
-        }
-        repeated.upper = codes.count - 1
-        var ix = repeated.upper
-        for code in codes {
-            repeated[ix] = code
-            ix -= 1
         }
     }
 }
