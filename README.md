@@ -234,7 +234,7 @@ do throws(LexicalError<Int>) {
     save(repaired) // usually 17 rows or fewer, in one transaction
     try list.move(id, after: previous, before: next)
 } catch {
-    print(error) // a missing item, neighbors that are not adjacent, no room even after the repair
+    print(error) // a missing item or neighbors that are not adjacent
 }
 ```
 
