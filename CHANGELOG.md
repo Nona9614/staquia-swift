@@ -7,6 +7,7 @@ Select a version below to view the changelog history:
 
 ## Unreleased
 
+- README: the shared database section and package table; with a struct the list writes the position into its own copy; which id `repair` takes when the move goes to the top.
 - **Breaking:** `LexicalError.notOrdered` is now `notOrdered(index:previous:previousPosition:id:position:)`: patterns with labels need the new ones (`case .notOrdered:` still works). The not-ordered error of `set` names the two positions as they were received, and tells first to check that the database compares positions byte by byte (Postgres: `COLLATE "C"`): rows read with `ORDER BY position` come out of order with a wrong collation, and `setUntrusted` would hide that.
 
 ## V0.1.0

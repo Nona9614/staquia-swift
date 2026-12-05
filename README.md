@@ -12,7 +12,7 @@ Short lexicographic positions for ordered lists: moving an item writes one row.
 
 - Zero dependencies, Swift 6 (strict concurrency), Linux and every Apple platform. Systems, positions and lists are `Sendable` values.
 - Failures are typed: every operation `throws(PositionError)`, `throws(LexicalError<ID>)` or `throws(CreateError)`, enums you match with `catch .case`.
-- The same positions as the JavaScript, Rust, Python, C# and Java libraries, checked with more than 50,000 recorded operations.
+- The same positions in all seven languages, checked with more than 50,000 recorded operations.
 
 Staquia is a configurable, zero dependency, lexicographic **position** algorithm. It solves the reinsertion and sorting problem of long lists: every item stores a short string position, and sorting those strings gives the order of the list.
 
@@ -20,7 +20,19 @@ When an item is moved, only **its own** position changes, the surrounding items 
 
 The [documentation site](https://nona9614.github.io/staquia/#view=get-started&lang=swift) explains how positions work, how to use them in a database and how to handle the errors.
 
-This package is the Swift version of the [staquia](https://github.com/Nona9614/staquia-js) JavaScript library (0.8.0), the [Rust crate](https://github.com/Nona9614/staquia-rust) (0.4.0), the [Python package](https://github.com/Nona9614/staquia-python) (0.1.1), the [.NET library](https://github.com/Nona9614/staquia-csharp) (0.2.0) and the [Java library](https://github.com/Nona9614/staquia-java) (0.1.0). For the same system and operations all of them create **the same positions**, so an iOS app can read and write the positions stored by a JavaScript or Java server.
+<!-- stq:begin libraries -->
+This package is the Swift version of Staquia, which exists in seven languages. For the same system and operations all of them create **the same positions**, so an iOS app can read and write the positions stored by a JavaScript or Java server. The tests of the repository replay more than 50,000 operations recorded with the JavaScript library and assert the same strings.
+
+| Language | Package | Version |
+| -------- | ------- | ------- |
+| JavaScript | [staquia on npm](https://www.npmjs.com/package/staquia) | 0.8.0 |
+| Rust | [staquia on crates.io](https://crates.io/crates/staquia) | 0.4.0 |
+| Python | [staquia on PyPI](https://pypi.org/project/staquia/) | 0.1.1 |
+| C# | [Staquia on NuGet](https://www.nuget.org/packages/Staquia) | 0.2.0 |
+| Java | [io.github.nona9614:staquia on Maven Central](https://central.sonatype.com/artifact/io.github.nona9614/staquia) | 0.1.0 |
+| Swift (this one) | [staquia-swift (Swift Package Manager)](https://github.com/Nona9614/staquia-swift) | 0.1.0 |
+| Go | [github.com/Nona9614/staquia-go](https://pkg.go.dev/github.com/Nona9614/staquia-go) | not tagged yet |
+<!-- stq:end libraries -->
 
 - [Install](#install)
 - [Quick start](#quick-start)
@@ -205,7 +217,7 @@ do throws(PositionError) {
 
 ## Lexical list
 
-`LexicalList<Value>` keeps the order of your values and their positions in sync, a linked list of items found by their id. It is a value type, like the standard collections. Every operation writes the new position into the changed values and returns them: in the usual case only one, the only row to save. When an operation throws, the list doesn't change.
+`LexicalList<Value>` keeps the order of your values and their positions in sync, a linked list of items found by their id. It is a value type, like the standard collections. Every operation writes the new position into the changed values and returns them: in the usual case only one, the only row to save. When an operation throws, the list doesn't change. With a struct the list writes into its own copy, so read the position from the returned item's `value`; with a class it writes into your object.
 
 | Method | |
 | --- | --- |
@@ -238,9 +250,20 @@ do throws(LexicalError<Int>) {
 }
 ```
 
+`repair` takes any item next to the full gap: the item before it, or the one after it when the move goes to the top and there is no item before it (`list.repair(previous ?? next)`).
+
 ## Storing positions in a database
 
-Store the position in a text column of the preset's `maxLength` (25), with a binary collation so the database compares it byte by byte (SQLite's default `BINARY` does), and a unique constraint per list:
+<!-- stq:begin database -->
+Store the position in a text column and always read the rows `ORDER BY position`. The database **must compare the positions byte by byte** (a binary collation), otherwise its order won't match the library order: many collations ignore symbols like the `!` zero, or the letter case.
+
+| Database   | Binary collation                                            |
+| ---------- | ----------------------------------------------------------- |
+| PostgreSQL | `COLLATE "C"` or `COLLATE "POSIX"`                          |
+| MySQL      | `utf8mb4_bin`                                               |
+| SQL Server | `Latin1_General_100_BIN2_UTF8` (or any `_BIN2` collation)   |
+| SQLite     | `BINARY` (the default)                                      |
+| MongoDB    | The default string comparison, without a `collation` option |
 
 ```sql
 -- PostgreSQL
@@ -249,13 +272,17 @@ CREATE TABLE tasks (
   list_id  integer NOT NULL,
   title    text NOT NULL,
   position varchar(25) COLLATE "C" NOT NULL,
+  -- One position per list, checked at the end of the transaction
   CONSTRAINT tasks_position UNIQUE (list_id, position) DEFERRABLE INITIALLY DEFERRED
 );
 ```
 
-Only PostgreSQL can defer the unique check to the end of the transaction. SQLite (whose default `BINARY` collation is already right: drop `COLLATE` and `DEFERRABLE`, keep a plain `UNIQUE (list_id, position)`), MySQL and SQL Server check it row by row or statement by statement, so a `repair` or `rebalance` saved row by row can fail: a new position may still belong to a row saved a moment later. Save those rows in two steps in the same transaction: first `UPDATE tasks SET position = CONCAT(' ', id) WHERE id IN (...)`, then the new positions.
+`varchar(25)` holds every position of the presets. Check the collation once when you create the table: `SELECT collation_name FROM information_schema.columns WHERE table_name = 'tasks' AND column_name = 'position'` must name a binary collation (empty means the database default, which is rarely binary). A wrong collation fails late, at the first position with a `!`: loading the rows returns a `LexicalError.notOrdered` error that shows both positions. `setUntrusted` would hide it and rewrite positions on every load, so fix the collation instead.
 
-Read the rows `ORDER BY position` into a list with `set(_:)` (any row type that conforms to `Positioned`: a GRDB record, a Core Data or SwiftData model), and save only the rows each operation returns. The [Database chapter](https://nona9614.github.io/staquia/#view=database&lang=swift) has the collations of every database and how to migrate an integer order column.
+Only PostgreSQL can defer the unique check to the end of the transaction. SQLite (drop `COLLATE` and `DEFERRABLE`, keep a plain `UNIQUE (list_id, position)`), MySQL and SQL Server check it row by row or statement by statement, so a `repair` or `rebalance` saved row by row can fail: a new position may still belong to a row saved a moment later. Save those rows in two steps in the same transaction: first `UPDATE tasks SET position = CONCAT(' ', id) WHERE id IN (...)`, then the new positions.
+
+Read the rows `ORDER BY position` into a list with `set(_:)` (any row type that conforms to `Positioned`: a GRDB record, a Core Data or SwiftData model), and save only the rows each operation returns. A new row has no id until the `INSERT`, so take its position first, `list.tail()` for the end or `list.head()` for the top, and let the database give the id: `INSERT INTO tasks (list_id, title, position) VALUES (...) RETURNING id`. The [Database chapter](https://nona9614.github.io/staquia/#view=database&lang=swift) has the tables for SQLite, MySQL and SQL Server, the ORM recipes and how to migrate an integer order column.
+<!-- stq:end database -->
 
 ## Concurrent edits (noise)
 
