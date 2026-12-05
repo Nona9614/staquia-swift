@@ -26,7 +26,7 @@ extension LexicalList {
     /// The window of ids around `id` and their new positions, growing the window until they fit; `nil` when the
     /// window covers the whole list (rebalance it).
     private func plan(_ id: Value.ID, _ reach: Int) -> (ids: [Value.ID], positions: [Position])? {
-        var reach = max(reach, 0)
+        var reach = Swift.max(reach, 0)
         // The reach doubles, so the window covers the whole list after these many tries at most
         for _ in 0...Int.bitWidth {
             let ids = window(id, reach)
@@ -39,7 +39,7 @@ extension LexicalList {
                 return (ids, spaced)
             }
             let (doubled, overflow) = reach.multipliedReportingOverflow(by: 2)
-            reach = overflow ? Int.max : max(doubled, 1)
+            reach = overflow ? Int.max : Swift.max(doubled, 1)
         }
         return nil
     }
