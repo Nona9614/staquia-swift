@@ -20,7 +20,10 @@ import Testing
         var items = try create(1, 2)
         let rows = [Row(7, "aaaa"), Row(8, "cccc"), Row(9, "bbbb")]
         let error = listError { () throws(LexicalError<Int>) in try items.set(rows) }
-        #expect(error == .notOrdered(index: 2, previous: 8, id: 9))
+        #expect(error == .notOrdered(index: 2, previous: 8, previousPosition: "cccc", id: 9, position: "bbbb"))
+        let message = error?.description ?? ""
+        #expect(message.contains("(index 2: id 9 'bbbb' is not after id 8 'cccc')"))
+        #expect(message.contains("COLLATE \"C\""))
         expectLinks(items, 1, 2)
     }
 

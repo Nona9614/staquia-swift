@@ -3,7 +3,7 @@ extension LexicalList {
     /// from the database. Nothing is respaced; returns the items whose position changed (none for valid input).
     ///
     /// It throws ``LexicalError/invalidPosition(_:reason:)`` for a value without a valid position and
-    /// ``LexicalError/notOrdered(index:previous:id:)`` when they are out of order: use ``setUntrusted(_:)`` for data
+    /// ``LexicalError/notOrdered(index:previous:previousPosition:id:position:)`` when they are out of order: use ``setUntrusted(_:)`` for data
     /// that may need repairs.
     @discardableResult
     public mutating func set(_ values: some Sequence<Value>) throws(LexicalError<Value.ID>) -> [LexicalItem<Value>] {
@@ -56,7 +56,9 @@ extension LexicalList {
         if !untrusted {
             // Trusted: only verifies that the incoming order is valid
             for i in values.indices.dropFirst() where Self.compare(originals[i - 1], originals[i]) >= 0 {
-                throw .notOrdered(index: i, previous: values[i - 1].id, id: values[i].id)
+                throw .notOrdered(
+                    index: i, previous: values[i - 1].id, previousPosition: values[i - 1].position, id: values[i].id,
+                    position: values[i].position)
             }
         } else {
             // Untrusted: sorts by position (stable), the values without position go at the end

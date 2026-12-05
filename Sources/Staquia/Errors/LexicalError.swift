@@ -28,9 +28,11 @@ public enum LexicalError<ID: Hashable & Sendable>: Error, Hashable, CustomString
     /// ``LexicalList/set(_:)`` received an item without a valid position (the reason is `nil` when it is empty), use
     /// ``LexicalList/setUntrusted(_:)`` to repair it.
     case invalidPosition(ID, reason: PositionError?)
-    /// ``LexicalList/set(_:)`` received positions that are not in ascending order, use ``LexicalList/setUntrusted(_:)``
-    /// to sort and repair them. Holds the index of the first item out of order, the id before it and its id.
-    case notOrdered(index: Int, previous: ID, id: ID)
+    /// ``LexicalList/set(_:)`` received positions that are not in ascending order. Rows read with `ORDER BY position`
+    /// come out of order when the database does not compare bytes (Postgres: `COLLATE "C"`); for rows that really are
+    /// unsorted, use ``LexicalList/setUntrusted(_:)`` to sort and repair them. Holds the index of the first item out of
+    /// order, the id before it and its position, and its id and position, as they were received.
+    case notOrdered(index: Int, previous: ID, previousPosition: String, id: ID, position: String)
 
     public var description: String {
         switch self {
@@ -55,9 +57,10 @@ public enum LexicalError<ID: Hashable & Sendable>: Error, Hashable, CustomString
         case .invalidPosition(let id, let reason):
             let why = reason?.description ?? "The position is empty."
             return "The item (id: \(id)) has an invalid position. \(why) Use 'setUntrusted' to repair it."
-        case .notOrdered(let index, let previous, let id):
-            return "The positions are not in ascending order (index \(index): id \(id) is not after id \(previous)). "
-                + "Use 'setUntrusted' to sort and repair them."
+        case .notOrdered(let index, let previous, let previousPosition, let id, let position):
+            return "The positions are not in ascending order (index \(index): id \(id) '\(position)' is not after id "
+                + "\(previous) '\(previousPosition)'). Check that the database compares positions byte by byte "
+                + "(Postgres: COLLATE \"C\"); if the rows really are unsorted, use 'setUntrusted' to sort and repair them."
         }
     }
 }

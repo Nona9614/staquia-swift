@@ -2,7 +2,12 @@
 
 Select a version below to view the changelog history:
 
-- [Staquia 0.1.0](#v010) **Unreleased**
+- [Unreleased](#unreleased)
+- [Staquia 0.1.0](#v010) **Current**
+
+## Unreleased
+
+- **Breaking:** `LexicalError.notOrdered` is now `notOrdered(index:previous:previousPosition:id:position:)`: patterns with labels need the new ones (`case .notOrdered:` still works). The not-ordered error of `set` names the two positions as they were received, and tells first to check that the database compares positions byte by byte (Postgres: `COLLATE "C"`): rows read with `ORDER BY position` come out of order with a wrong collation, and `setUntrusted` would hide that.
 
 ## V0.1.0
 
