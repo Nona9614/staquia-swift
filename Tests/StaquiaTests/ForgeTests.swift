@@ -1,4 +1,4 @@
-import NonaStaquia
+import Staquia
 import Testing
 
 /// Forging and comparing positions: the port of the JavaScript `integration-tests/staquia` forge specs.

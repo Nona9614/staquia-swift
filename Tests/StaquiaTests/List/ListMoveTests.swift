@@ -1,4 +1,4 @@
-import NonaStaquia
+import Staquia
 import Testing
 
 /// Moving items: the port of the JavaScript list specs, with `move(_:after:before:)` (`nil` is no neighbor).

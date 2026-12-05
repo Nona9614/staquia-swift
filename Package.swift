@@ -8,14 +8,14 @@ let package = Package(
     // Swift concurrency (the task-local noise seed) needs these versions
     platforms: [.macOS(.v10_15), .iOS(.v13), .tvOS(.v13), .watchOS(.v6), .macCatalyst(.v13), .visionOS(.v1)],
     products: [
-        .library(name: "NonaStaquia", targets: ["NonaStaquia"]),
+        .library(name: "Staquia", targets: ["Staquia"]),
     ],
     targets: [
         // No package dependencies (Foundation only for the lock of the noise state)
-        .target(name: "NonaStaquia"),
+        .target(name: "Staquia"),
         .testTarget(
             name: "StaquiaTests",
-            dependencies: ["NonaStaquia"],
+            dependencies: ["Staquia"],
             // Read from disk with #filePath, not bundled
             exclude: ["Fixtures"]
         ),

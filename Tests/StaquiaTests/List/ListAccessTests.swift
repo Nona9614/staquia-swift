@@ -1,4 +1,4 @@
-import NonaStaquia
+import Staquia
 import Testing
 
 /// Finding, selecting, indexing and deleting: the port of the JavaScript list specs.

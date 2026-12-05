@@ -1,5 +1,5 @@
 import Foundation
-import NonaStaquia
+import Staquia
 import Testing
 
 /// The value of the fixture lists: an id and its position string.

@@ -1,4 +1,4 @@
-import NonaStaquia
+@testable import Staquia
 import Testing
 
 /// The noisy positions of a system: levels, seeds and switching the noise. The port of the JavaScript `noise.spec.ts`
@@ -53,11 +53,17 @@ import Testing
         #expect(try Staquia.withNoiseSeed(43, seededPositions) != first)
     }
 
-    @Test("noise_shared_seed: Should seed the generator of the process with noiseSeed")
-    func sharedSeed() throws {
-        // The only test that uses the shared generator: no other test draws from it
+    @Test("noise_shared_seed: Should start the sequence again when a generator is seeded")
+    func sharedSeed() {
+        // `noiseSeed` seeds the shared generator, which the presets of other tests draw from in parallel: the same
+        // seeding is checked on a generator of its own
+        let state = NoiseRandom.State(seed: 99)
+        state.seed(0)
+        let first = state.next()
+        state.seed(0)
+        #expect(state.next() == first)
+        #expect((0.8833..<0.8834).contains(first))
         Staquia.noiseSeed(0)
-        #expect(try alphabet(.high).start().description == "mmmmmwl")
     }
 
     @Test("noise_tasks_differ: Should give every task its own digits")

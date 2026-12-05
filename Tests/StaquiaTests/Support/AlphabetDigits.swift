@@ -1,4 +1,4 @@
-@testable import NonaStaquia
+@testable import Staquia
 
 /// Numbers written with the alphabet: `!` is `0`, `a` is `1` and `z` is `26` (a base 27 system). The Swift version
 /// of the JavaScript `AlphabeticalDigits` mock and the test support of the other languages.

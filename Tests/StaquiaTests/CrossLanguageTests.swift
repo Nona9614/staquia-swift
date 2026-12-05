@@ -1,4 +1,4 @@
-import NonaStaquia
+import Staquia
 import Testing
 
 /// Every operation of the fixtures written by the JavaScript library (the reference) gives the same result in Swift.

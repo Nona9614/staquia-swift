@@ -42,11 +42,11 @@ dependencies: [
     .package(url: "https://github.com/Nona9614/staquia-swift.git", from: "0.1.0"),
 ],
 targets: [
-    .target(name: "App", dependencies: [.product(name: "NonaStaquia", package: "staquia-swift")]),
+    .target(name: "App", dependencies: [.product(name: "Staquia", package: "staquia-swift")]),
 ]
 ```
 
-or in Xcode, File > Add Package Dependencies with the same URL. The module is `NonaStaquia` (`import NonaStaquia`): a module can't share the name of its main type, `Staquia`.
+or in Xcode, File > Add Package Dependencies with the same URL. The module is `Staquia` (`import Staquia`).
 
 Swift 6.0 or later; macOS 10.15, iOS 13, tvOS 13, watchOS 6, visionOS 1 or Linux.
 
@@ -55,7 +55,7 @@ Swift 6.0 or later; macOS 10.15, iOS 13, tvOS 13, watchOS 6, visionOS 1 or Linux
 Any type with an id and a position string works: conform it to `Positioned` (`Identifiable` with a `var position: String`).
 
 ```swift
-import NonaStaquia
+import Staquia
 
 struct Todo: Positioned {
     let id: Int

@@ -1,4 +1,4 @@
-import NonaStaquia
+import Staquia
 import Testing
 
 /// Loading rows: the port of the JavaScript `set` specs, with `setUntrusted(_:)` for the untrusted ones.

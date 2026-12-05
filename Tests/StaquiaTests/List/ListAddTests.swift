@@ -1,4 +1,4 @@
-import NonaStaquia
+import Staquia
 import Testing
 
 /// Adding items: the port of the JavaScript list specs, with `push` and `unshift` named `append` and `prepend`.

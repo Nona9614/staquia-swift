@@ -1,4 +1,4 @@
-@testable import NonaStaquia
+@testable import Staquia
 import Testing
 
 /// The port of the JavaScript `number/compare.test.ts` and `number/shape.test.ts`.

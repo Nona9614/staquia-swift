@@ -1,4 +1,4 @@
-import NonaStaquia
+import Staquia
 import Testing
 
 /// The ends, the ids, random operations and edge cases: the port of the JavaScript list specs.

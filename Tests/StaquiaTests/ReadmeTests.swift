@@ -1,4 +1,4 @@
-import NonaStaquia
+import Staquia
 import Testing
 
 /// Every Swift example of the README, as written there (only `print` is captured and asserted), so the documentation

@@ -1,4 +1,4 @@
-import NonaStaquia
+import Staquia
 import Testing
 
 /// Sorting, rebalancing and repairing: the port of the JavaScript list specs.
@@ -60,14 +60,16 @@ import Testing
 
     @Test("lexical_list_sort_without_room: Should not change the list nor the values when the system has no room")
     func sortWithoutRoom() throws {
-        let operations: [(inout Rows) throws(LexicalError<Int>) -> Void] = [
-            { (items: inout Rows) throws(LexicalError<Int>) in _ = try items.sort { $0.id > $1.id } },
-            { (items: inout Rows) throws(LexicalError<Int>) in _ = try items.rebalance() },
-            { (items: inout Rows) throws(LexicalError<Int>) in _ = try items.repair(2) },
-        ]
-        for operation in operations {
+        // An array of typed throws closures needs the runtime of macOS 15: the operations are cases instead
+        for operation in ["sort", "rebalance", "repair"] {
             var items = try noRoom()
-            let error = listError { () throws(LexicalError<Int>) in try operation(&items) }
+            let error = listError { () throws(LexicalError<Int>) in
+                switch operation {
+                case "sort": _ = try items.sort { $0.id > $1.id }
+                case "rebalance": _ = try items.rebalance()
+                default: _ = try items.repair(2)
+                }
+            }
             #expect(listKind(error) == "position")
             expectLinks(items, 1, 2, 3)
             #expect(positions(items) == ["a!", "b!", "c!"])

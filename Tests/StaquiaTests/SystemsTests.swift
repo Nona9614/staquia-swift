@@ -1,4 +1,4 @@
-import NonaStaquia
+import Staquia
 import Testing
 
 /// Other systems and the overflow and threshold checks: the port of the JavaScript system specs.

@@ -1,4 +1,4 @@
-import NonaStaquia
+import Staquia
 import Testing
 
 let alphabetCharacters = "!abcdefghijklmnopqrstuvwxyz"

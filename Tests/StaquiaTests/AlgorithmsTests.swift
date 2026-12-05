@@ -1,4 +1,4 @@
-@testable import NonaStaquia
+@testable import Staquia
 import Testing
 
 /// The port of the JavaScript algorithm tests, with the names of the Rust tests.

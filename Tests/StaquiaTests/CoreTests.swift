@@ -1,4 +1,4 @@
-import NonaStaquia
+import Staquia
 import Testing
 
 /// Positions between two others: the port of the JavaScript `integration-tests/staquia` core specs.

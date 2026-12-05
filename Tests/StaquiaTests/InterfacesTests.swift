@@ -1,4 +1,4 @@
-import NonaStaquia
+import Staquia
 import Testing
 
 /// The library through its protocols only: a system as ``Forger``, ``Spacer``, ``OverflowVerifier`` and

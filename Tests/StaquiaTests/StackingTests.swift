@@ -1,4 +1,4 @@
-import NonaStaquia
+import Staquia
 import Testing
 
 /// `next`, `previous` and the edges of `N`: the port of the JavaScript stacking specs.
