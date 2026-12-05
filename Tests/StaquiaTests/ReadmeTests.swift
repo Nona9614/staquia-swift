@@ -172,6 +172,8 @@ import Testing
             let repaired = try list.repair(previous)
             save(repaired) // usually 17 rows or fewer, in one transaction
             try list.move(id, after: previous, before: next)
+        } catch {
+            print(error) // a missing item, neighbors that are not adjacent, no room even after the repair
         }
         #expect((1...17).contains(saved.count))
         #expect(list[id: id]?.next == next)
