@@ -26,11 +26,11 @@ This package is the Swift version of Staquia, which exists in seven languages. F
 | Language | Package | Version |
 | -------- | ------- | ------- |
 | JavaScript | [staquia on npm](https://www.npmjs.com/package/staquia) | 0.8.0 |
-| Rust | [staquia on crates.io](https://crates.io/crates/staquia) | 0.4.0 |
+| Rust | [staquia on crates.io](https://crates.io/crates/staquia) | 0.5.0 |
 | Python | [staquia on PyPI](https://pypi.org/project/staquia/) | 0.1.1 |
 | C# | [Staquia on NuGet](https://www.nuget.org/packages/Staquia) | 0.2.0 |
 | Java | [io.github.nona9614:staquia on Maven Central](https://central.sonatype.com/artifact/io.github.nona9614/staquia) | 0.1.0 |
-| Swift (this one) | [staquia-swift (Swift Package Manager)](https://github.com/Nona9614/staquia-swift) | 0.1.0 |
+| Swift (this one) | [staquia-swift (Swift Package Manager)](https://github.com/Nona9614/staquia-swift) | 0.2.0 |
 | Go | [github.com/Nona9614/staquia-go](https://pkg.go.dev/github.com/Nona9614/staquia-go) | 0.1.0 |
 <!-- stq:end libraries -->
 
@@ -51,7 +51,7 @@ With the Swift Package Manager, in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Nona9614/staquia-swift.git", from: "0.1.0"),
+    .package(url: "https://github.com/Nona9614/staquia-swift.git", from: "0.2.0"),
 ],
 targets: [
     .target(name: "App", dependencies: [.product(name: "Staquia", package: "staquia-swift")]),
@@ -138,7 +138,7 @@ let wide = try Staquia(options)
 
 | Preset | Characters | Base | Start | Pick it when |
 | --- | --- | --- | --- | --- |
-| `Staquia.ascii` | `!` + printable ASCII from `#` to `~` without `"`, `'`, `\` and `` ` `` | 90 | `PPPPP!` | you want plain ASCII: the most compact per byte, nothing to escape in JSON, SQL or logs |
+| `Staquia.ascii` | `!` + printable ASCII from `#` to `~` without `'`, `\` and `` ` `` | 90 | `PPPPP!` | you want plain ASCII: the most compact per byte, nothing to escape in JSON, SQL or logs |
 | `Staquia.urlSafe` | `-`, `0`-`9`, `A`-`Z`, `_`, `a`-`z` | 64 | `VVVVV-` | positions go in URLs, file names or HTML ids |
 | `Staquia.base36` | `0`-`9`, `a`-`z` | 36 | `iiiii0` | the column is case insensitive (SQL Server's and MySQL's defaults, spreadsheets) or keys must be alphanumeric |
 | `Staquia.alphabet` | `!` + `a`-`z` | 27 | `mmmmm!` | you want to read them in logs and docs (every example here uses it) |
@@ -280,6 +280,8 @@ CREATE TABLE tasks (
 `varchar(25)` holds every position of the presets. Check the collation once when you create the table: `SELECT collation_name FROM information_schema.columns WHERE table_name = 'tasks' AND column_name = 'position'` must name a binary collation (empty means the database default, which is rarely binary). A wrong collation fails late, at the first position with a `!`: loading the rows returns a `LexicalError.notOrdered` error that shows both positions. `setUntrusted` would hide it and rewrite positions on every load, so fix the collation instead.
 
 Only PostgreSQL can defer the unique check to the end of the transaction. SQLite (drop `COLLATE` and `DEFERRABLE`, keep a plain `UNIQUE (list_id, position)`), MySQL and SQL Server check it row by row or statement by statement, so a `repair` or `rebalance` saved row by row can fail: a new position may still belong to a row saved a moment later. Save those rows in two steps in the same transaction: first `UPDATE tasks SET position = CONCAT(' ', id) WHERE id IN (...)`, then the new positions.
+
+Two users who move items into the same gap at the same time can get the same position (noise makes it rare). The unique constraint rejects the second write: roll back, read the rows again and repeat the move with the new neighbors.
 
 Read the rows `ORDER BY position` into a list with `set(_:)` (any row type that conforms to `Positioned`: a GRDB record, a Core Data or SwiftData model), and save only the rows each operation returns. A new row has no id until the `INSERT`, so take its position first, `list.tail()` for the end or `list.head()` for the top, and let the database give the id: `INSERT INTO tasks (list_id, title, position) VALUES (...) RETURNING id`. The [Database chapter](https://nona9614.github.io/staquia/#view=database&lang=swift) has the tables for SQLite, MySQL and SQL Server, the ORM recipes and how to migrate an integer order column.
 <!-- stq:end database -->

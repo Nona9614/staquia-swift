@@ -2,11 +2,14 @@
 
 Select a version below to view the changelog history:
 
-- [Unreleased](#unreleased)
-- [Staquia 0.1.0](#v010) **Current**
+- [Staquia 0.2.0](#v020) **Current**
+- [Staquia 0.1.0](#v010)
 
-## Unreleased
+## V0.2.0
 
+The same positions as 0.1.0, the JavaScript library 0.8.0, the Rust crate 0.5.0 and the Go module 0.1.0.
+
+- README: the retry when two users move into the same gap (roll back, read again, move again); the ASCII preset row no longer lists `"`, which is below `#` anyway.
 - README: the shared database section and package table; with a struct the list writes the position into its own copy; which id `repair` takes when the move goes to the top.
 - **Breaking:** `LexicalError.notOrdered` is now `notOrdered(index:previous:previousPosition:id:position:)`: patterns with labels need the new ones (`case .notOrdered:` still works). The not-ordered error of `set` names the two positions as they were received, and tells first to check that the database compares positions byte by byte (Postgres: `COLLATE "C"`): rows read with `ORDER BY position` come out of order with a wrong collation, and `setUntrusted` would hide that.
 
