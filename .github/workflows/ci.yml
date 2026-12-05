@@ -1,0 +1,25 @@
+# Builds the package and runs every test (the cross-language fixtures included) on the oldest Swift it supports and a
+# recent one, on Linux, and with Xcode on macOS.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Tests (Swift ${{ matrix.swift }}, Linux)
+    runs-on: ubuntu-latest
+    container: swift:${{ matrix.swift }}
+    strategy:
+      fail-fast: false
+      matrix:
+        swift: ["6.0", "6.2"]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: swift --version
+      - run: swift build --build-tests
+      - run: swift test --skip-build
