@@ -5,10 +5,11 @@ import Testing
 @Suite("Cross-language fixtures")
 struct CrossLanguageTests {
     private func parse(_ system: Staquia, _ text: String) throws -> Position {
-        do {
-            return try system.forge(text)
-        } catch let error as PositionError where error.isThresholdReached {
-            return error.position!
+        switch Result<Position, PositionError>(catching: { () throws(PositionError) in try system.forge(text) }) {
+        case .success(let position), .failure(.thresholdReached(let position, _, _)):
+            return position
+        case .failure(let error):
+            throw error
         }
     }
 
@@ -78,7 +79,7 @@ struct CrossLanguageTests {
                 let (id, reach) = (Int(parts[0])!, Int(parts[1]) ?? 8)
                 result = affected { () throws(LexicalError<Int>) in try list.repair(id, reach: reach) }
             case "set", "set_untrusted":
-                let values = arguments.isEmpty ? [] : fields(arguments, ",").map { pair in
+                let values: [TaskRow] = arguments.isEmpty ? [] : fields(arguments, ",").map { pair in
                     let parts = fields(pair, "=", maxSplits: 1)
                     return TaskRow(id: Int(parts[0])!, position: parts[1])
                 }
