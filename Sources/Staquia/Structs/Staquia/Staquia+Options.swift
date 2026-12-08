@@ -55,8 +55,8 @@ extension Staquia {
         /// The lowercase letters, `!` as the zero.
         public static let alphabet = preset("!", "a", "z")
 
-        /// The printable ASCII characters except the space, `"`, `'`, `\` and `` ` ``, which need escaping in JSON,
-        /// SQL or shells.
+        /// The printable ASCII characters except the space, `"`, `'`, `\` and the backtick, which need escaping in
+        /// JSON, SQL or shells.
         public static let ascii = preset(
             "!", "#", "~", "!#$%&()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_abcdefghijklmnopqrstuvwxyz{|}~")
 
