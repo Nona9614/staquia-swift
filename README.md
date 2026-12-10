@@ -51,7 +51,7 @@ With the Swift Package Manager, in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Nona9614/staquia-swift.git", from: "0.2.0"),
+    .package(url: "https://github.com/Nona9614/staquia-swift.git", from: "0.2.1"),
 ],
 targets: [
     .target(name: "App", dependencies: [.product(name: "Staquia", package: "staquia-swift")]),

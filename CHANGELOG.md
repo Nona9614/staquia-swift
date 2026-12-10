@@ -2,8 +2,16 @@
 
 Select a version below to view the changelog history:
 
-- [Staquia 0.2.0](#v020) **Current**
+- [Staquia 0.2.1](#v021) **Current**
+- [Staquia 0.2.0](#v020)
 - [Staquia 0.1.0](#v010)
+
+## V0.2.1
+
+The same positions and the same API as 0.2.0.
+
+- **Docs:** the Swift Package Index builds and hosts the DocC reference of the `Staquia` target (`.spi.yml`). A doc comment of `Staquia.Options.ascii` no longer reads as a symbol link, so the documentation builds without warnings.
+- README: the libraries table has live version badges and the latest version of each library; the SQLite form of the two-step save (`' ' || id`).
 
 ## V0.2.0
 
